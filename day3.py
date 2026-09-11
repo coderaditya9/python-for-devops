@@ -116,27 +116,18 @@ import psutil
 
 
 
-
 from collections import Counter
-import os
 
-logfile = input("Enter the log file name: ")
+filename = input("enter the log file name : ")
 
-if os.path.exists(logfile):
+ips = []
 
-    ip_address = []
+with open(filename, "r") as file:
+    for line in file:
+        ip = line.split()[0]
+        ips.append(ip)
 
-    with open(logfile, "r") as file:
-        for line in file:
+common_ip = Counter(ips).most_common(1)[0]
 
-            if line.strip():
-                ip = line.split()[0]
-                ip_address.append(ip)
-
-    most_common = Counter(ip_address).most_common(1)
-
-    print("Most common IP:", most_common[0][0])
-    print("Count:", most_common[0][1])
-
-else:
-    print("Log file does not exist")
+print("Most common IP:", common_ip[0])
+print("Count:", common_ip[1])
